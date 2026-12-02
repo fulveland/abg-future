@@ -69,6 +69,15 @@ a {
 /* ============================================================
    BASE TYPOGRAPHY
    ============================================================ */
+/* Headings are short, set in the display face, and often sit in a narrow card
+   column, so automatic hyphenation breaks them in the middle of a word
+   ("willow men-tor" on an opportunity card). The * rule above turns hyphens on
+   for the whole page, which is right for body copy and wrong here. Headings
+   opt out; long words still wrap, they just wrap whole. 2026-12-02. */
+h1, h2, h3, h4 {
+  hyphens: none;
+}
+
 h1 {
   font-size: 2em;
   font-family: "baloo", Arial, Helvetica, sans-serif;

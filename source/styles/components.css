@@ -848,10 +848,13 @@
 }
 
 /* ---- Opportunity cards and their panels ------------------- */
-/* An opportunity is someone asking, not something to book, so its card does
-   not pretend to be a workshop card: no photo, a flat note-like face with a
-   dashed gold edge. The whole card opens a panel holding the full ask and the
-   way to answer it. Freyja, 2026-11-04. */
+/* An opportunity is someone asking, not something to book, so the whole card
+   opens a panel holding the full ask and the way to answer it.
+   It used to say so with a flat grey face and a dashed gold edge (2026-11-04).
+   Freyja, 2026-12-02: that read as a different kind of object on the page
+   rather than a quieter one, so the card is now an ordinary .card — same
+   white, same radius, same shadow and hover lift. What still sets it apart is
+   that it carries no photo and opens a panel instead of a booking link. */
 .visually-hidden {
   position: absolute;
   width: 1px; height: 1px;
@@ -861,14 +864,10 @@
 }
 
 .card--opp {
+  /* Only what the panel mechanics need: .opp-open::after is stretched over
+     the card, so the card is its containing block. Everything else comes
+     from .card. */
   position: relative;
-  background: var(--background-dark);
-  border: 1px dashed var(--gold);
-  box-shadow: none;
-}
-.card--opp:hover {
-  border-style: solid;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.10);
 }
 /* The focus ring belongs on the card, not on the small line of text whose hit
    area has been stretched over it. */
@@ -991,6 +990,5 @@
     width: auto;
     max-height: none;
     margin: 0 0 var(--gutter);
-    border-style: dashed;
   }
 }

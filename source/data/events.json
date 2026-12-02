@@ -129,6 +129,21 @@
       "registration": { "type": "link", "url": "https://www.instagram.com/swaleandspry" }
     },
     {
+      "id": "edmonton-box-and-bowl-show-2026-11-20",
+      "workshopName": "The Box & Bowl Show 2026",
+      "type": "Exhibit",
+      "date": { "display": "November 20, 2026 – January 5, 2027", "start": "2026-11-20", "end": "2027-01-05" },
+      "area": "Edmonton",
+      "location": "Bay 1 Gallery",
+      "teacher": "Studio TK",
+      "host": "Bay 1 Gallery",
+      "image": null,
+      "imageAlt": null,
+      "category": "Art Shows",
+      "soldOut": false,
+      "registration": { "type": "link", "url": "https://www.bay1gallery.com/exhibitions/boxes-bowls-2026" }
+    },
+    {
       "id": "edmonton-large-twisted-willow-basket-2027-01-30",
       "workshopName": "Large Twisted Willow Basket",
       "type": "Workshop",

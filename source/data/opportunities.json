@@ -18,6 +18,23 @@
       ]
     },
     {
+      "id": "alberta-camp-mama-bear-auction-baskets-2026-11",
+      "title": "Baskets wanted for a fundraising auction",
+      "kind": "Fundraiser",
+      "date": { "display": "Ongoing", "start": null, "end": null, "ongoing": true},
+      "area": "Anywhere in Alberta",
+      "location": null,
+      "organizer": "Mama Bear Collective",
+      "summary": "A Calgary nonprofit is hoping for five or six baskets at a nonprofit rate.",
+      "details": "Laura Leyshon of the Mama Bear Collective wrote to the guild looking for baskets. They are fundraising for Camp Mama Bear 2027, a trauma-informed summer retreat in Alberta for mothers and children who have experienced domestic violence.\n\nThey are keeping the fundraising local, and have gathered work from local artisans and Indigenous artists for a silent auction. They are hoping to find five or six baskets, and are asking whether any members would consider a nonprofit rate.\n\nIt is an ask, not an expectation — what you charge for your work is nobody's business but yours, and there is no wrong answer here. If you would like to hear more, or to offer a basket at whatever price suits you, get in touch with the guild and we will pass your name to Laura.\n\nThe Mama Bear Collective is based in Calgary. Their own site describes Camp Mama Bear as a nonprofit initiative; it does not give a charity registration number.",
+      "image": null,
+      "imageAlt": null,
+      "contact": [
+        { "type": "email", "name": "Alberta Basketry Guild", "email": "mail@albertabasketryguild.com", "label": "Put us in touch" },
+        { "type": "link", "name": "Mama Bear Collective", "url": "https://www.mamabearcollective.ca", "label": "About Camp Mama Bear" }
+      ]
+    },
+    {
       "id": "edmonton-willow-mentor-wanted-2026-11",
       "title": "Looking for a willow mentor",
       "kind": "Mentor",
@@ -30,6 +47,23 @@
       "image": null,
       "imageAlt": null,
       "contact": { "type": "email", "name": "Alberta Basketry Guild", "email": "mail@albertabasketryguild.com", "label": "Put us in touch" }
+    },
+    {
+      "id": "alberta-weaving-connections-teachers-2027",
+      "title": "Teach at Weaving Connections 2027",
+      "kind": "Teach",
+      "date": { "display": "Proposals close December 9, 2026", "start": "2026-12-09", "end": null, "ongoing": false },
+      "area": "Anywhere in Alberta",
+      "location": "Camp Yowochas",
+      "organizer": "Brittany Hayduk",
+      "summary": "Proposals are open for the March gathering at Camp Yowochas. The form closes December 9.",
+      "details": "Brittany Hayduk, Chair of Weaving Connections, has opened the call for teachers for Weaving Connections 2027.\n\nThe gathering runs March 12, 13 and 14, 2027 at Camp Yowochas on Wabamun Lake.\n\nIf you would like to teach, take some time over a proposal and send it in through the form. It closes on December 9, 2026.\n\nThe call went to everyone on the guild\u2019s instructor listing. If you would like to be on that listing, or have questions about teaching at the gathering, Brittany is the person to write to.",
+      "image": null,
+      "imageAlt": null,
+      "contact": [
+        { "type": "link", "name": "Weaving Connections 2027 Call for Teachers", "url": "https://forms.gle/1WGSY9AFej7vojbGA", "label": "Submit a proposal" },
+        { "type": "email", "name": "Brittany Hayduk", "email": "brittany@albertabasketryguild.com", "label": "Email Brittany" }
+      ]
     }
   ]
 }

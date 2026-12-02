@@ -47,6 +47,15 @@ EVENT_TYPES     = "Workshop Retreat Exhibit Other Open Weave".split " "
 # and Misc for everything else — but the data keeps the real material so the
 # sections can be split out later without re-tagging the back catalogue.
 MATERIALS       = ["willow", "pine needle", "cattail", "bulrush", "reed", "seagrass", "birch bark", "bark", "textile", "broom", "mixed"]
+# An art show is somebody else's exhibition. The guild lists one because a
+# member has work in it, and nobody here can usually say what a whole juried
+# show is made of — so `material` is not required on an Art Shows entry.
+# Freyja, 2026-11-27. Nothing is lost by leaving it out: the sort-by-material
+# view appends the foot-of-page sections whole and never files them under a
+# material (see group.js), so an art show is not placed by its material even
+# when it has one.
+MATERIAL_OPTIONAL = (e)-> e?.category is "Art Shows"
+
 REG_TYPES       = "link waitlist email instagram none".split " "
 MONTHS          = "January February March April May June July August September October November December".split " "
 
@@ -64,6 +73,7 @@ checkData = ->
 
     # 2. The fields every entry must carry.
     for req in (opts.required or [])
+      continue if req is "material" and MATERIAL_OPTIONAL e
       add where, "missing \"#{req}\"" unless e[req]?
 
     d = e.date or {}

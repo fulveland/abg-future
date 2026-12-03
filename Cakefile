@@ -39,7 +39,10 @@ buildDate = -> new Date().toISOString().slice(0, 10)
 
 EVENT_FIELDS    = "id workshopName type date area location teacher host image imageAlt category material soldOut registration contact".split " "
 PAST_FIELDS     = EVENT_FIELDS.concat "highlight photoAlbums photographer".split " "
-OPP_FIELDS      = "id title kind date area location organizer summary details image imageAlt contact".split " "
+OPP_FIELDS      = "id title kind origin date area location organizer summary details image imageAlt contact".split " "
+# Who is asking: the guild itself, or somebody outside it. The two are listed
+# under separate headings on the opportunities page. Freyja, 2026-12-02.
+OPP_ORIGINS     = ["guild", "community"]
 DATE_KEYS       = "display start end recurring ongoing".split " "
 EVENT_TYPES     = "Workshop Retreat Exhibit Other Open Weave".split " "
 # What the thing is made of. The events page can group by material as well as
@@ -111,6 +114,7 @@ checkData = ->
 
     # 6. Known vocabulary only.
     add where, "unknown type \"#{e.type}\"" if e.type and e.type not in EVENT_TYPES
+    add where, "unknown origin \"#{e.origin}\" \u2014 one of: #{OPP_ORIGINS.join ", "}" if e.origin and e.origin not in OPP_ORIGINS
     add where, "unknown category \"#{e.category}\"" if e.category and e.category not in CATEGORY_ORDER
     # Places order the events page north to south, so a new one needs a slot in
     # places.json. Until it has one it lands at the bottom of the towns, which is
@@ -139,7 +143,13 @@ checkData = ->
   for [file, key, allowed, required] in [
     ["events.json",        "events",        EVENT_FIELDS, ["id", "workshopName", "date", "area", "location", "category", "material", "registration"]]
     ["past-events.json",   "pastEvents",    PAST_FIELDS,  ["id", "workshopName", "date", "area", "material"]]
-    ["opportunities.json", "opportunities", OPP_FIELDS,   ["id", "title", "date", "area"]]
+    # No "area": plenty of opportunities are not about a place. A call for
+    # teachers, or an ask for work to be donated, is answered from anywhere, and
+    # "Anywhere in Alberta" on the card is noise dressed as information.
+    # Freyja, 2026-12-02. An area that IS given is still checked against
+    # places.json. Opportunities are a flat list sorted by date and are never
+    # grouped by area, so leaving it out costs nothing but the line on the card.
+    ["opportunities.json", "opportunities", OPP_FIELDS,   ["id", "title", "date", "origin"]]
   ]
     data = readJSON "source/data/#{file}"
     unless data?
@@ -759,7 +769,19 @@ opportunityCards = (limit)->
     byStart a, b
   ops = ops.slice(0, limit) if limit
   return "" if ops.length is 0        # the "post an opportunity" card carries the section
-  ops.map(opportunityCard).join "\n"
+  # The home page shows a sample, so it stays one flat run of cards: headings
+  # over a truncated list would promise sections the page does not have.
+  return ops.map(opportunityCard).join "\n" if limit
+  # The full page separates them. A call from the guild and an ask from someone
+  # outside it are different things to answer, and the badge alone did not say
+  # which was which. Freyja, 2026-12-02.
+  out = []
+  for [key, label] in [["guild", "From the guild"], ["community", "From the community"]]
+    group = ops.filter (o)-> o.origin is key
+    continue if group.length is 0
+    out.push '<h3 class="grid-head" id="opps-' + key + '">' + esc(label) + '</h3>'
+    out.push group.map(opportunityCard).join "\n"
+  out.join "\n"
 
 # NEWSLETTERS ####################################################################
 # Reads source/data/newsletters.json — the Buttondown archive, listed by hand.
